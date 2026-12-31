@@ -2,9 +2,11 @@
   function initSite() {
     const menu = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
+    const mobileMenu = document.querySelector('#mobile-menu-toggle');
 
     if (menu && nav) {
       const closeMenu = () => {
+        if (mobileMenu) mobileMenu.checked = false;
         nav.classList.remove('open');
         menu.setAttribute('aria-expanded', 'false');
         menu.setAttribute('aria-label', 'Open menu');
