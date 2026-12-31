@@ -66,3 +66,19 @@ body{background:#fbfbf8;color:#202927}
 /* Accessible, reliable mobile navigation */
 .menu-toggle{position:relative;z-index:22;cursor:pointer;min-width:44px;min-height:44px;align-items:center;justify-content:center;color:#172522;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(max-width:680px){.site-header{z-index:100}.nav{z-index:101;max-height:calc(100vh - 65px);overflow-y:auto}.menu-toggle{display:flex}}
+
+/* Mobile menu: native checkbox toggle, no JavaScript dependency */
+.mobile-menu-checkbox{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.menu-toggle{display:none;cursor:pointer;user-select:none}
+@media(max-width:680px){
+ .site-header{position:sticky;top:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;}
+ .menu-toggle{display:flex!important;position:relative;z-index:10001;width:48px;height:48px;align-items:center;justify-content:center;font-size:27px;line-height:1;color:#172522;background:#f1f3ed;border:1px solid #dfe5dc;border-radius:8px;cursor:pointer;touch-action:manipulation}
+ .mobile-menu-checkbox:checked + .menu-toggle{background:#172522;color:#fff}
+ .mobile-menu-checkbox:checked + .menu-toggle span{font-size:0}
+ .mobile-menu-checkbox:checked + .menu-toggle span:before{content:'×';font-size:32px}
+ .site-header .nav{display:none!important;position:absolute;top:100%;left:0;right:0;z-index:10000;max-height:calc(100vh - 97px);overflow-y:auto;background:#fff;padding:20px 6% 26px;box-shadow:0 18px 28px rgba(20,33,58,.16);flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #edf0eb}
+ .mobile-menu-checkbox:checked ~ .nav{display:flex!important}
+ .site-header .nav a{display:block;padding:14px 8px;font-size:14px;border-bottom:1px solid #edf0eb}
+ .site-header .nav .nav-cta{margin-top:12px;text-align:center;border:0}
+}
+.mobile-menu-checkbox:focus-visible + .menu-toggle{outline:3px solid #b49a70;outline-offset:3px}
