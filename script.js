@@ -4,24 +4,22 @@
     const nav = document.querySelector('.nav');
     const mobileMenu = document.querySelector('#mobile-menu-toggle');
 
-    if (menu && nav) {
-      const closeMenu = () => {
-        if (mobileMenu) mobileMenu.checked = false;
-        nav.classList.remove('open');
-        menu.setAttribute('aria-expanded', 'false');
-        menu.setAttribute('aria-label', 'Open menu');
-        menu.innerHTML = '<span aria-hidden="true">☰</span>';
-      };
-
-      menu.addEventListener('click', (event) => {
-        event.preventDefault();
-        const isOpen = nav.classList.toggle('open');
+    if (menu && nav && mobileMenu) {
+      const syncMenu = () => {
+        const isOpen = mobileMenu.checked;
         menu.setAttribute('aria-expanded', String(isOpen));
-        menu.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        menu.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
         menu.innerHTML = isOpen
           ? '<span aria-hidden="true">✕</span>'
           : '<span aria-hidden="true">☰</span>';
-      });
+      };
+
+      mobileMenu.addEventListener('change', syncMenu);
+
+      const closeMenu = () => {
+        mobileMenu.checked = false;
+        syncMenu();
+      };
 
       nav.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', closeMenu);
