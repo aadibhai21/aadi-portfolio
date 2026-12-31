@@ -3,9 +3,16 @@
     // Mobile navigation uses native <details>/<summary>; no JS toggle needed.
     const mobileNavigation = document.querySelector('.mobile-navigation');
     if (mobileNavigation) {
+      const syncNavigationMode = () => {
+        mobileNavigation.open = window.innerWidth > 680;
+      };
+      syncNavigationMode();
       mobileNavigation.querySelectorAll('.nav a').forEach((link) => {
-        link.addEventListener('click', () => { mobileNavigation.open = false; });
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 680) mobileNavigation.open = false;
+        });
       });
+      window.addEventListener('resize', syncNavigationMode);
     }
 
     document.querySelectorAll('[data-plan]').forEach((link) => {
