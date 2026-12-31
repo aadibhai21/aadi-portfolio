@@ -88,3 +88,13 @@ body{background:#fbfbf8;color:#202927}
  .site-header>.mobile-menu-checkbox{display:block!important;position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;margin:0!important;padding:0!important;pointer-events:none!important}
  .site-header>.mobile-menu-checkbox:checked~.nav{display:flex!important}
 }
+
+/* Final mobile navigation: restore the original button + JS open state. */
+.mobile-menu-checkbox{display:none!important}
+@media(max-width:680px){
+ .site-header .menu-toggle{display:flex!important;position:relative;z-index:10001;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid #dfe5dc;border-radius:8px;background:#f1f3ed;color:#172522;font-size:27px;line-height:1;cursor:pointer;touch-action:manipulation}
+ .site-header .nav{display:none!important;position:absolute;top:100%;left:0;right:0;z-index:10000;max-height:calc(100vh - 97px);overflow-y:auto;background:#fff;padding:20px 6% 26px;box-shadow:0 18px 28px rgba(20,33,58,.16);flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #edf0eb}
+ .site-header .nav.open{display:flex!important}
+ .site-header .nav a{display:block;padding:14px 8px;font-size:14px;border-bottom:1px solid #edf0eb}
+ .site-header .nav .nav-cta{margin-top:12px;text-align:center;border:0}
+}
