@@ -83,5 +83,8 @@ body{background:#fbfbf8;color:#202927}
 }
 .mobile-menu-checkbox:focus-visible + .menu-toggle{outline:3px solid #b49a70;outline-offset:3px}
 
-/* Keep the native menu control completely invisible; the label is the visible button. */
-@media(max-width:680px){.site-header>.mobile-menu-checkbox{display:none!important;}}
+/* Keep checkbox accessible and visually hidden so its label can toggle it. */
+@media(max-width:680px){
+ .site-header>.mobile-menu-checkbox{display:block!important;position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;margin:0!important;padding:0!important;pointer-events:none!important}
+ .site-header>.mobile-menu-checkbox:checked~.nav{display:flex!important}
+}
