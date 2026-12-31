@@ -2,11 +2,10 @@
   function initSite() {
     const menu = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav');
-    const mobileMenu = document.querySelector('#mobile-menu-toggle');
 
-    if (menu && nav && mobileMenu) {
-      const syncMenu = () => {
-        const isOpen = mobileMenu.checked;
+    if (menu && nav) {
+      const setMenuOpen = (isOpen) => {
+        nav.classList.toggle('open', isOpen);
         menu.setAttribute('aria-expanded', String(isOpen));
         menu.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
         menu.innerHTML = isOpen
@@ -14,23 +13,20 @@
           : '<span aria-hidden="true">☰</span>';
       };
 
-      mobileMenu.addEventListener('change', syncMenu);
-
-      const closeMenu = () => {
-        mobileMenu.checked = false;
-        syncMenu();
-      };
+      menu.addEventListener('click', () => {
+        setMenuOpen(!nav.classList.contains('open'));
+      });
 
       nav.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', closeMenu);
+        link.addEventListener('click', () => setMenuOpen(false));
       });
 
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeMenu();
+        if (event.key === 'Escape') setMenuOpen(false);
       });
 
       window.addEventListener('resize', () => {
-        if (window.innerWidth > 680) closeMenu();
+        if (window.innerWidth > 680) setMenuOpen(false);
       });
     }
 
