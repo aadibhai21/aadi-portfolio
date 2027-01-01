@@ -28,21 +28,19 @@
     const year = document.querySelector('#year');
     if (year) year.textContent = new Date().getFullYear();
 
-    document.querySelector('#projectForm')?.addEventListener('submit', async (event) => {
+    document.querySelector('#projectForm')?.addEventListener('submit', (event) => {
       event.preventDefault();
-      const form = new FormData(event.currentTarget);
-      const brief = 'WEBSITE PROJECT ENQUIRY\n\nName: ' + form.get('name')
-        + '\nWebsite type: ' + form.get('project')
-        + '\nBudget: ' + form.get('budget')
-        + '\nProject details: ' + (form.get('details') || 'Not specified')
-        + '\n\nHello Aadi, I would like to discuss this website project. Please let me know the next steps.';
+      const formEl = event.currentTarget;
+      if (!formEl.reportValidity()) return;
+      const form = new FormData(formEl);
+      const brief = 'WEBSITE PROJECT ENQUIRY\\n\\nName: ' + form.get('name')
+        + '\\nWebsite type: ' + form.get('project')
+        + '\\nBudget: ' + form.get('budget')
+        + '\\nProject details: ' + (form.get('details') || 'Not specified')
+        + '\\n\\nHello Aadi, I would like to discuss this website project. Please let me know the next steps.';
       const note = document.querySelector('#formNote');
-      try {
-        await navigator.clipboard.writeText(brief);
-        if (note) note.textContent = 'Enquiry copied. Paste it into your WhatsApp or email message to send it.';
-      } catch (error) {
-        if (note) note.textContent = 'Please copy your details manually and send them through your preferred contact method.';
-      }
+      if (note) note.textContent = 'Opening WhatsApp… Tap Send in WhatsApp to deliver your enquiry.';
+      window.location.href = 'https://wa.me/919288271042?text=' + encodeURIComponent(brief);
     });
 
     const typeSearch = document.querySelector('#typeSearch');
