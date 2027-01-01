@@ -33,11 +33,11 @@
       const formEl = event.currentTarget;
       if (!formEl.reportValidity()) return;
       const form = new FormData(formEl);
-      const brief = 'WEBSITE PROJECT ENQUIRY\\n\\nName: ' + form.get('name')
-        + '\\nWebsite type: ' + form.get('project')
-        + '\\nBudget: ' + form.get('budget')
-        + '\\nProject details: ' + (form.get('details') || 'Not specified')
-        + '\\n\\nHello Aadi, I would like to discuss this website project. Please let me know the next steps.';
+      const brief = 'WEBSITE PROJECT ENQUIRY\n\nName: ' + form.get('name')
+        + '\nWebsite type: ' + form.get('project')
+        + '\nBudget: ' + form.get('budget')
+        + '\nProject details: ' + (form.get('details') || 'Not specified')
+        + '\n\nHello Aadi, I would like to discuss this website project. Please let me know the next steps.';
       const note = document.querySelector('#formNote');
       if (note) note.textContent = 'Opening WhatsApp… Tap Send in WhatsApp to deliver your enquiry.';
       window.location.href = 'https://wa.me/919288271042?text=' + encodeURIComponent(brief);
